@@ -284,3 +284,55 @@ body{
 .reward-balance{display:flex;flex-direction:column;gap:5px;margin:20px 0;padding:20px;border:1px solid #526a38;border-radius:12px;background:linear-gradient(120deg,#202c1a,#141a16)}.reward-balance small{color:#a8c68a;font-size:10px}.reward-balance strong{font:800 34px 'Space Grotesk';color:#d8ffad}.reward-balance span{color:#83917e;font-size:8px;letter-spacing:2px}
 .reward-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.reward-card{display:flex;flex-direction:column;min-width:0;padding:18px;border:1px solid #303b31;border-radius:11px;background:linear-gradient(145deg,#1b211c,#131815);box-shadow:0 8px 22px #0002}.reward-card-top{display:flex;justify-content:space-between;gap:8px}.reward-card-top span{color:#b6ed7a;font-size:9px;font-weight:900;letter-spacing:1.5px}.reward-card-top small,.reward-timer{color:#899588;font-size:9px}.reward-card h3{margin:12px 0 5px;color:#f4f7f2;font-size:16px}.reward-card p{min-height:34px;margin:0;color:#9aa597;font-size:10px;line-height:1.6}.reward-amount{margin:15px 0;color:#d8ffad;font:800 25px 'Space Grotesk';font-variant-numeric:tabular-nums}.reward-amount small{font:700 9px 'DM Sans';color:#8c9b88}.reward-card button{width:100%;padding:11px;border:1px solid #baf77a;border-radius:7px;background:linear-gradient(110deg,#c5fa83,#83c43d);color:#17210e;font-size:11px;font-weight:900;cursor:pointer}.reward-card button:disabled{border-color:#39443a;background:#202720;color:#879286;cursor:not-allowed;opacity:.85}.reward-timer{margin-top:10px;text-align:center}.reward-disclaimer{margin-top:18px;color:#788477;font-size:9px;line-height:1.7}
 @media(max-width:600px){.reward-grid{grid-template-columns:1fr}.reward-card{padding:15px}.reward-amount{font-size:23px}}
+
+/* FINAL PALETTE OVERRIDE — Shuffle dark charcoal + purple */
+:root{--bg:#0b0b0f;--panel:#15151b;--panel2:#1d1d25;--line:#292932;--muted:#9696a3;--text:#f5f5f7;--gold:#a78bfa;--gold2:#6d28d9;--green:#8b5cf6}
+body{background:radial-gradient(ellipse at 72% -18%,#24143f 0,transparent 34%),#0b0b0f;color:#f5f5f7}
+.sidebar{background:#111116;border-color:#292932}
+.brand-mark{background:linear-gradient(145deg,#a78bfa,#6d28d9);color:#fff;box-shadow:0 4px 20px #8b5cf633}
+.nav-item{color:#b0afba}.nav-item span,.nav-item.active span{color:#a78bfa}
+.nav-item:hover,.nav-item.active{background:#211b2c;border-color:#49336e;color:#fff}
+.nav-item.active{box-shadow:inset 3px 0 #8b5cf6,0 5px 20px #0003}
+.side-note{background:#191820;border-color:#302d39}
+.note-dot,.live-dot{background:#8b5cf6;box-shadow:0 0 12px #8b5cf666}
+.responsible{color:#c4b5fd;border-color:#302d39}
+.topbar{background:#111116ed;border-color:#292932}
+.search{background:#191820;border-color:#302d39}.search:focus-within{border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf622}
+.wallet{background:#191820;border-color:#393044}.wallet strong{color:#ddd6fe}
+.coin{background:linear-gradient(145deg,#c4b5fd,#6d28d9);color:#fff;box-shadow:0 0 14px #8b5cf633}
+.wallet button{background:linear-gradient(145deg,#8b5cf6,#6d28d9);color:#fff}
+.avatar{background:#202027;border-color:#393642;color:#e1dff0}
+.hero{border-color:#49336e;background:radial-gradient(ellipse at 80% 52%,#512a8b 0%,#2b1b45 28%,#17141f 62%,#111116 100%)}
+.hero:before{background:linear-gradient(105deg,#111116 0%,#17141fee 38%,#211b2c66 72%,transparent)}
+.hero h1 em{background:linear-gradient(90deg,#ede9fe,#a78bfa);background-clip:text;color:transparent}
+.eyebrow,.spark{color:#c4b5fd}
+.primary-btn,.game-panel .action-btn,.game-panel button.primary-btn,.reward-card button{border-color:#a78bfa;background:linear-gradient(110deg,#8b5cf6,#6d28d9);color:#fff;box-shadow:0 7px 25px #8b5cf633}
+.quick-card,.game-card,.category{background:#15151b;border-color:#302d39}
+.quick-card:hover,.game-card:hover{border-color:#8b5cf6;background:#211b2c}
+.quick-icon.purple{background:linear-gradient(145deg,#a78bfa,#6d28d9);color:#fff}
+.quick-icon.blue{background:linear-gradient(145deg,#7c6bd9,#433078);color:#fff}
+.quick-icon.pink{background:linear-gradient(145deg,#d7b5f1,#8965b0);color:#1c1028}
+.quick-card .arrow,.view-all,.play-arrow{color:#a78bfa}
+.category{background:#181820;border-color:#302d39;color:#b0afba}
+.category:hover{border-color:#8b5cf6;color:#fff}
+.category.active{background:#6d28d9;border-color:#8b5cf6;color:#fff;box-shadow:0 4px 15px #8b5cf633}
+.game-badge{color:#ddd6fe}.toast{background:#211b2c;border-color:#8b5cf6;color:#f5f5f7}
+.game-dialog{background:linear-gradient(145deg,#211b2c,#111116);border-color:#49336e}
+.bet-control{border-color:#302d39;background:#15151b}
+.bet-control-head strong{color:#c4b5fd}.bet-range{accent-color:#8b5cf6}
+.bet-number-row input{border-color:#393044;background:#0b0b0f;color:#f5f5f7}
+.bet-number-row input:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf622}
+.vip-nav,.vip-hero{background:linear-gradient(135deg,#211b2c,#15151b 68%);border-color:#49336e}
+.vip-nav span,.vip-eyebrow,.vip-overline,.vip-progress-head span,.vip-stats small,.vip-section-head>div>span,.vip-title-row h2 span,.vip-next,.rewards-heading>span,.reward-card-top span{color:#c4b5fd}
+.vip-nav small{background:#6d28d9;color:#fff}
+.vip-emblem{border-color:#a78bfa;background:radial-gradient(circle,#8b5cf633,#8b5cf608 68%);color:#ddd6fe}
+.vip-progress{background:#0b0b0f;border-color:#393044}
+.vip-progress i{background:linear-gradient(90deg,#6d28d9,#c4b5fd);box-shadow:0 0 16px #8b5cf677}
+.vip-rank{background:linear-gradient(145deg,#191820,#111116);border-color:#302d39}
+.vip-rank.is-unlocked,.vip-rank.is-current{border-color:#6d28d9}
+.vip-rank.is-current{background:linear-gradient(145deg,#2b203a,#18151f);box-shadow:0 0 22px #8b5cf622}
+.vip-rank-icon{border-color:#584477;color:#ddd6fe}
+.reward-balance{border-color:#49336e;background:linear-gradient(120deg,#211b2c,#141319)}
+.reward-balance strong,.reward-amount{color:#ddd6fe}
+.reward-card{background:linear-gradient(145deg,#191820,#111116);border-color:#302d39}
+.reward-card button{border-color:#a78bfa}
