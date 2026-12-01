@@ -22,14 +22,14 @@
 .feature-symbol{font-size:100px;color:#f5d47e;text-shadow:0 0 45px #e6bc58;animation:floatSymbol 2s ease-in-out infinite}
 .round-result{width:min(480px,100%);min-height:112px;margin:0 auto;padding:18px;border:1px solid #3a5941;border-radius:14px;background:#101d14;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.2s}
 .round-result .result-label{font-size:9px;letter-spacing:2px;color:#a5b9a8;font-weight:800}.round-result strong{font:700 25px 'Space Grotesk';color:#f2f8f3}.round-result small{font-size:11px;color:#9cb09f}
-.round-result.is-win{border-color:#d9b75e;background:radial-gradient(ellipse at center,#51401e,#1e2819);box-shadow:0 0 35px #d6ad4533}.round-result.is-win .result-label,.round-result.is-win strong{color:#ffe59a}
+.round-result.is-win{border-color:#91d65b;background:radial-gradient(ellipse at center,#293c20,#18251a);box-shadow:0 0 18px #a6ed5522}.round-result.is-win .result-label,.round-result.is-win strong{color:#d5ffad}
 .round-result.is-loss{border-color:#455448}.round-result.is-playing{border-color:#c7a04d}
 .round-result.celebrate{animation:winBurst .65s ease-out}
 .game-screen-foot{text-align:center;padding:18px 12px;color:#708777;font-size:9px;letter-spacing:1.5px;border-top:1px solid #263e2c}
 .game-action:disabled{opacity:.45;cursor:wait}
 .spin-wheel{animation:wheelSpin 1.1s cubic-bezier(.2,.7,.1,1)}.dice-roll{animation:diceShake .45s ease}.feature-pop{animation:featurePop .6s ease}
 @keyframes wheelSpin{to{transform:rotate(1080deg)}}@keyframes diceShake{0%,100%{transform:rotate(0)}25%{transform:rotate(15deg) scale(1.1)}50%{transform:rotate(-15deg) scale(1.1)}75%{transform:rotate(8deg)}}
-@keyframes winBurst{0%{transform:scale(.92);filter:brightness(1)}45%{transform:scale(1.045);filter:brightness(1.7)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes winBurst{0%{transform:scale(.985);box-shadow:0 0 0 #a6ed5500}45%{transform:scale(1.012);box-shadow:0 0 22px #a6ed5530}100%{transform:scale(1);box-shadow:0 0 18px #a6ed5522}}
 @keyframes featurePop{0%{transform:scale(.7) rotate(-12deg)}70%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes floatSymbol{50%{transform:translateY(-9px)}}
 @media(max-width:600px){.game-screen-head{height:60px;padding:0 12px}.game-screen-brand{font-size:13px}.back-game{padding:9px 10px;font-size:11px}.game-wallet{padding:9px;font-size:10px}.game-stage{padding:28px 0}.game-play-area{min-height:225px;padding:23px 12px;margin:22px 0 15px}.slot-machine{padding:14px 12px}.cards-table{gap:20px}.playing-card{width:78px;height:112px}.round-result strong{font-size:22px}}
