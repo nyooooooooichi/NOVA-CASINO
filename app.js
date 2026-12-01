@@ -52,20 +52,99 @@ function gameIcon(g){
  return '<svg class="game-icon" viewBox="0 0 82 82" role="img" aria-label="'+g.name+'" style="color:'+g.colors[1]+'"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">'+icons[g.id]+'</g></svg>';
 }
 const vipRanks=[
- {name:"Bronze",min:0,benefit:"VIPプロフィールバッジ"},
- {name:"Silver",min:10000,benefit:"シルバー限定テーマ"},
- {name:"Gold",min:50000,benefit:"ゴールド限定テーマ"},
- {name:"Platinum",min:150000,benefit:"プラチナ限定テーマ"},
- {name:"Diamond",min:500000,benefit:"ダイヤモンド限定テーマ"}
+ {name:"Bronze",min:0,benefit:"基本報酬・VIPプロフィール"},
+ {name:"Silver",min:10000,benefit:"マンスリーボーナス解放"},
+ {name:"Gold",min:50000,benefit:"報酬率アップ"},
+ {name:"Platinum",min:150000,benefit:"報酬率アップ"},
+ {name:"Jade",min:300000,benefit:"報酬率アップ"},
+ {name:"Sapphire",min:500000,benefit:"VIP限定プロモーション"},
+ {name:"Ruby",min:1000000,benefit:"限定イベントへの招待"},
+ {name:"Diamond",min:2000000,benefit:"最上位報酬・限定イベント"}
 ];
+const rewardRates=[
+ {instant:.10,daily:.08,weekly:.12,monthly:.16},
+ {instant:.12,daily:.09,weekly:.13,monthly:.17},
+ {instant:.14,daily:.10,weekly:.14,monthly:.18},
+ {instant:.16,daily:.11,weekly:.15,monthly:.19},
+ {instant:.18,daily:.12,weekly:.16,monthly:.20},
+ {instant:.20,daily:.13,weekly:.17,monthly:.21},
+ {instant:.22,daily:.14,weekly:.18,monthly:.22},
+ {instant:.25,daily:.15,weekly:.20,monthly:.24}
+];
+let rewardState=JSON.parse(localStorage.getItem("novaRewardState")||'{"instant":0,"entries":[],"claimed":{}}');
+function saveRewards(){localStorage.setItem("novaRewardState",JSON.stringify(rewardState))}
+function rewardTierIndex(){return getVipProgress().index}
+function recordRewardWager(amount,game){
+ if(!amount)return;
+ const edge={"nova-crash":.03,"lucky-seven":.04,"royal-roulette":.027,"neon-fruit":.04,"nova-dice":.03,"blackjack-21":.015,"cosmic-gems":.04,"plinko":.04}[game.id]||.03;
+ const rake=amount*edge,rate=rewardRates[rewardTierIndex()];
+ rewardState.instant+=rake*rate.instant;
+ rewardState.entries.push({at:Date.now(),rake});
+ if(rewardState.entries.length>5000)rewardState.entries=rewardState.entries.slice(-5000);
+ saveRewards();
+}
+function periodInfo(type,now=Date.now()){
+ const d=new Date(now),utc=new Date(now);
+ if(type==="daily"){const start=Date.UTC(utc.getUTCFullYear(),utc.getUTCMonth(),utc.getUTCDate());return {id:"d"+start,start,end:start+86400000}}
+ if(type==="weekly"){
+  const day=utc.getUTCDay(),daysSinceThursday=(day-4+7)%7;
+  let start=Date.UTC(utc.getUTCFullYear(),utc.getUTCMonth(),utc.getUTCDate()-daysSinceThursday,11,0,0);
+  if(now<start)start-=7*86400000;
+  return {id:"w"+start,start,end:start+7*86400000};
+ }
+ const start=Date.UTC(utc.getUTCFullYear(),utc.getUTCMonth(),1);
+ const end=Date.UTC(utc.getUTCFullYear(),utc.getUTCMonth()+1,1);
+ return {id:"m"+start,start,end};
+}
+function rewardAmount(type){
+ const p=periodInfo(type),rate=rewardRates[rewardTierIndex()][type];
+ return Math.floor(rewardState.entries.filter(x=>x.at>=p.start&&x.at<p.end).reduce((n,x)=>n+x.rake,0)*rate);
+}
+function nextRewardTime(type){
+ const now=Date.now();
+ if(type==="daily"){const d=new Date(now);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1)}
+ if(type==="weekly"){const p=periodInfo("weekly",now);return p.end}
+ const d=new Date(now);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1);
+}
+function claimReward(type){
+ if(type==="instant"){
+  const amount=Math.floor(rewardState.instant);
+  if(amount<1){toast("報酬がまだ貯まっていません。");return}
+  rewardState.instant-=amount;balance+=amount;
+ }else{
+  const p=periodInfo(type);
+  if(type==="monthly"&&rewardTierIndex()<1){toast("マンスリーボーナスはシルバーから解放されます。");return}
+  if(rewardState.claimed[type]===p.id){toast("この期間の報酬は受取済みです。");return}
+  const amount=rewardAmount(type);
+  if(amount<1){toast("この期間の報酬はまだありません。");return}
+  balance+=amount;rewardState.claimed[type]=p.id;
+ }
+ saveRewards();save();renderRewards();toast("報酬を受け取りました。");
+}
+function renderRewards(){
+ const panel=$("#rewardsPanel");if(!panel)return;
+ const cards=[
+  ["instant","RAKE","インスタントレーキバック","賭けごとに発生したゲーム手数料から自動蓄積","即時"],
+  ["daily","DAILY BONUS","デイリーボーナス","前回の日次リセット以降のプレイ実績","毎日"],
+  ["weekly","WEEKLY BONUS","ウィークリーボーナス","週次期間中のプレイ実績","毎週"],
+  ["monthly","MONTHLY BONUS","マンスリーボーナス","月次期間中のプレイ実績","毎月"]
+ ];
+ panel.innerHTML='<div class="rewards-heading"><span>YOUR REWARDS</span><h2>あなたの報酬</h2><p>ゲームプレイに応じて報酬が蓄積されます。</p></div><div class="reward-balance"><small>利用可能な即時報酬</small><strong>'+Math.floor(rewardState.instant).toLocaleString("ja-JP")+'</strong><span>VIRTUAL COINS</span></div><div class="reward-grid">'+cards.map(([type,kicker,name,desc,cycle])=>{
+  const p=type==="instant"?null:periodInfo(type),claimed=type!=="instant"&&rewardState.claimed[type]===p.id,amount=type==="instant"?Math.floor(rewardState.instant):rewardAmount(type),locked=type==="monthly"&&rewardTierIndex()<1,disabled=claimed||locked||amount<1;
+  return '<article class="reward-card"><div class="reward-card-top"><span>'+kicker+'</span><small>'+cycle+'</small></div><h3>'+name+'</h3><p>'+desc+'</p><strong class="reward-amount">'+amount.toLocaleString("ja-JP")+' <small>COINS</small></strong><button data-claim="'+type+'" '+(disabled?'disabled':'')+'>'+(locked?"シルバーで解除":claimed?"受取済み":"すぐに受け取る")+'</button>'+(type==="instant"?"":'<small class="reward-timer" data-timer="'+type+'">次回更新まで計算中…</small>')+'</article>'
+ }).join("")+'</div><p class="reward-disclaimer">NOVAの報酬は仮想コインのみです。現金価値・換金性はありません。報酬計算はNOVA独自のデモ仕様であり、Shuffleの非公開計算式を再現したものではありません。</p>';
+}
+function updateRewardTimers(){
+ document.querySelectorAll("[data-timer]").forEach(el=>{const ms=Math.max(0,nextRewardTime(el.dataset.timer)-Date.now()),days=Math.floor(ms/86400000),hours=Math.floor(ms%86400000/3600000),mins=Math.floor(ms%3600000/60000);el.textContent="次回更新まで "+(days?days+"d ":"")+String(hours).padStart(2,"0")+"h "+String(mins).padStart(2,"0")+"m"});
+}
 function getVipProgress(){let index=0;for(let i=0;i<vipRanks.length;i++)if(vipWagered>=vipRanks[i].min)index=i;const current=vipRanks[index],next=vipRanks[index+1]||null;return {current,next,progress:next?Math.max(0,Math.min(100,(vipWagered-current.min)/(next.min-current.min)*100)):100,index}}
 function renderVIP(){
  const p=getVipProgress(),panel=$("#vipPanel");if(!panel)return;
  panel.innerHTML='<div class="vip-hero"><div class="vip-eyebrow">NOVA CASINO · LOYALTY PROGRAM</div><div class="vip-title-row"><div><div class="vip-overline">YOUR CURRENT TIER</div><h2>'+p.current.name+' <span>VIP</span></h2></div><div class="vip-emblem" aria-hidden="true">✦</div></div><p class="vip-copy">Play with virtual coins, build your tier, and unlock exclusive profile styles.</p><div class="vip-progress-head"><span>YOUR PROGRESS</span><b>'+vipWagered.toLocaleString("en-US")+' / '+(p.next?p.next.min.toLocaleString("en-US"):"MAX")+'</b></div><div class="vip-progress"><i style="width:'+p.progress+'%"></i></div><div class="vip-next">'+(p.next?(p.next.min-vipWagered).toLocaleString("en-US")+' virtual coins to '+p.next.name:'最高ランクに到達しました')+'</div><div class="vip-stats"><div><small>CURRENT TIER</small><b>'+p.current.name+'</b></div><div><small>LIFETIME WAGERED</small><b>'+vipWagered.toLocaleString("en-US")+'</b></div><div><small>NEXT TIER</small><b>'+(p.next?p.next.name:"MAX")+'</b></div></div></div><div class="vip-section-head"><div><span>THE NOVA LADDER</span><h3>VIP RANKS & BENEFITS</h3></div><small>Based on cumulative virtual bets</small></div><div class="vip-rank-grid">'+vipRanks.map((r,i)=>'<article class="vip-rank '+(i===p.index?"is-current":i<p.index?"is-unlocked":"")+'"><div class="vip-rank-top"><span class="vip-rank-icon">'+(i<p.index?"✓":"✦")+'</span><span class="vip-rank-state">'+(i===p.index?"CURRENT":i<p.index?"UNLOCKED":"LOCKED")+'</span></div><h4>'+r.name+'</h4><b class="vip-threshold">'+r.min.toLocaleString("en-US")+' <small>COINS WAGERED</small></b><p>'+r.benefit+'</p></article>').join("")+'</div><p class="vip-disclaimer">VIP progress is stored on this device. All wagers and rewards use demo coins only. Virtual coins have no cash value and cannot be withdrawn or redeemed.</p>';
 }
 function render(){
- const isVip=view==="vip";$("#vipPanel").style.display=isVip?"block":"none";document.querySelector(".hero").style.display=isVip?"none":"";document.querySelector(".quick-row").style.display=isVip?"none":"";$("#gameSection").style.display=isVip?"none":"";
- if(isVip){$("#sectionTitle").textContent="VIP Program";$("#crumb").textContent="VIP Program";renderVIP();return}
+ const isVip=view==="vip",isRewards=view==="rewards";$("#vipPanel").style.display=isVip?"block":"none";$("#rewardsPanel").style.display=isRewards?"block":"none";document.querySelector(".hero").style.display=(isVip||isRewards)?"none":"";document.querySelector(".quick-row").style.display=(isVip||isRewards)?"none":"";$("#gameSection").style.display=(isVip||isRewards)?"none":"";
+ if(isVip){$("#sectionTitle").textContent="VIP Program";$("#crumb").textContent="VIP Program";renderVIP();return}if(isRewards){$("#sectionTitle").textContent="Your Rewards";$("#crumb").textContent="Your Rewards";renderRewards();updateRewardTimers();return}
  let list=[...games];if(view==="favorites")list=list.filter(g=>favorites.includes(g.id));if(view==="recent")list=list.filter(g=>recent.includes(g.id)).sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id));if(view==="originals")list=list.filter(g=>g.category==="Originals");if(["casino","home"].includes(view)&&category!=="All")list=list.filter(g=>g.category===category);const q=$("#search").value.trim().toLowerCase();if(q)list=list.filter(g=>g.name.toLowerCase().includes(q)||g.category.toLowerCase().includes(q));$("#sectionTitle").textContent=({home:"Trending games",casino:"Casino games",originals:"NOVA Originals",favorites:"Your favorites",recent:"Recently played"})[view]||"Games";$("#crumb").textContent=({home:"Home",casino:"Casino",originals:"Originals",favorites:"Favorites",recent:"Recent games"})[view]||"Casino";$("#categories").style.display=["home","casino"].includes(view)?"flex":"none";$("#gameGrid").innerHTML=list.length?list.map(g=>'<article class="game-card" data-game="'+g.id+'"><div class="game-art" style="background:radial-gradient(circle at 50% 40%,'+g.colors[1]+'99,'+g.colors[0]+' 72%)"><span class="game-badge">'+g.tag+'</span><button class="fav-btn" data-fav="'+g.id+'">'+(favorites.includes(g.id)?"♥":"♡")+'</button>'+gameIcon(g)+'</div><div class="game-info"><div><b>'+g.name+'</b><small>'+g.category+'</small></div><span class="play-arrow">↗</span></div></article>').join(""):'<div class="empty-state">No games here yet.<br><small>Choose another category or explore the casino.</small></div>'
 }
 function setView(v){view=v;category="All";document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===v));document.querySelectorAll(".category").forEach(b=>b.classList.toggle("active",b.dataset.category==="All"));render();closeMenu()}
@@ -83,7 +162,7 @@ function openGame(id){
  body.innerHTML='<div class="game-screen"><header class="game-screen-head"><button id="gameBack" class="back-game">← Lobby</button><div class="game-screen-brand">NOVA <span>ORIGINALS</span></div><button class="sound-toggle" data-sound-toggle>♫ SOUND ON</button><div class="game-wallet">◈ <b id="gameBalance">'+balance.toLocaleString("en-US")+'</b></div></header><section class="game-stage"><div class="game-kicker">MINE CASINO · DEMO PLAY</div><h2>'+g.name+'</h2><p class="game-hint">'+hint+' · Virtual coins only</p><div class="bet-control"><div class="bet-control-head"><label for="betNumber">BET AMOUNT</label><strong><span id="betDisplay">100</span> <small>COINS</small></strong></div><input id="betRange" class="bet-range" type="range" min="0" max="'+Math.max(0,balance)+'" step="1" value="100"><div class="bet-number-row"><span>0</span><input id="betNumber" type="number" min="0" max="'+Math.max(0,balance)+'" step="1" value="100" inputmode="numeric"><span id="betMaxLabel">'+balance.toLocaleString("en-US")+'</span></div></div><div class="game-play-area">'+stage+'</div><div class="round-result" id="result"><span class="result-label">READY?</span><strong>Good luck.</strong><small>Your round result appears here.</small></div></section><footer class="game-screen-foot">FOR ENTERTAINMENT ONLY · VIRTUAL COINS HAVE NO CASH VALUE</footer></div>';
  dialog.showModal();document.body.classList.add("playing-game");SFX.open();syncSoundButtons();
  const back=()=>{dialog.close();document.body.classList.remove("playing-game")};$("#gameBack").addEventListener("click",back);dialog.onclose=()=>document.body.classList.remove("playing-game");
- const range=$("#betRange"),number=$("#betNumber");const updateBetUI=value=>{betAmount=Math.max(0,Math.min(balance,Math.floor(Number(value)||0)));range.max=String(balance);number.max=String(balance);range.value=String(betAmount);number.value=String(betAmount);$("#betDisplay").textContent=betAmount.toLocaleString("en-US");$("#betMaxLabel").textContent=balance.toLocaleString("en-US");document.querySelectorAll(".game-action").forEach(b=>{if(/START ROUND|DROP BALL|SPIN|DEAL|PLAY/.test(b.textContent))b.textContent=b.textContent.replace(/(START ROUND|DROP BALL|SPIN|DEAL|PLAY)(?: · [\d,]+)?/,"$1 · "+betAmount.toLocaleString("en-US"))})};range.addEventListener("input",()=>updateBetUI(range.value));number.addEventListener("input",()=>updateBetUI(number.value));const spend=()=>{if(betAmount>balance){toast("Not enough virtual coins.");return false}balance-=betAmount;vipWagered+=betAmount;SFX.bet();save();$("#gameBalance").textContent=balance.toLocaleString("en-US");updateBetUI(betAmount);return true};updateBetUI(betAmount);
+ const range=$("#betRange"),number=$("#betNumber");const updateBetUI=value=>{betAmount=Math.max(0,Math.min(balance,Math.floor(Number(value)||0)));range.max=String(balance);number.max=String(balance);range.value=String(betAmount);number.value=String(betAmount);$("#betDisplay").textContent=betAmount.toLocaleString("en-US");$("#betMaxLabel").textContent=balance.toLocaleString("en-US");document.querySelectorAll(".game-action").forEach(b=>{if(/START ROUND|DROP BALL|SPIN|DEAL|PLAY/.test(b.textContent))b.textContent=b.textContent.replace(/(START ROUND|DROP BALL|SPIN|DEAL|PLAY)(?: · [\d,]+)?/,"$1 · "+betAmount.toLocaleString("en-US"))})};range.addEventListener("input",()=>updateBetUI(range.value));number.addEventListener("input",()=>updateBetUI(number.value));const spend=()=>{if(betAmount>balance){toast("Not enough virtual coins.");return false}balance-=betAmount;vipWagered+=betAmount;recordRewardWager(betAmount,g);SFX.bet();save();$("#gameBalance").textContent=balance.toLocaleString("en-US");updateBetUI(betAmount);return true};updateBetUI(betAmount);
  const result=(win,amount,title,detail)=>{if(betAmount===0){win=false;amount=0;title="FREE PLAY";detail="No coins were wagered, so your balance is unchanged."}if(win){balance+=amount;SFX.win()}else SFX.lose();save();$("#gameBalance").textContent=balance.toLocaleString("en-US");const box=$("#result");box.className="round-result "+(win?"is-win":"is-loss");box.innerHTML='<span class="result-label">'+(win?"✦ YOU WIN ✦":"ROUND COMPLETE")+'</span><strong>'+(win?"+"+amount.toLocaleString("en-US")+" COINS":title)+'</strong><small>'+(detail||title)+'</small>';if(win){box.classList.remove("celebrate");void box.offsetWidth;box.classList.add("celebrate")}};
  if(g.type==="plinko"){
    const svg=$("#plinkoBoard");let art="";
@@ -127,4 +206,6 @@ function openGame(id){
    standBtn.addEventListener("click",()=>{if(inRound){hitBtn.disabled=true;standBtn.disabled=true;dealerTurn()}});
  }
 }
-$("#balance").textContent=balance.toLocaleString("en-US");syncSoundButtons();document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));render()}));$("#gameGrid").addEventListener("click",e=>{const fav=e.target.closest("[data-fav]");if(fav){e.stopPropagation();const id=fav.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();render();return}const card=e.target.closest("[data-game]");if(card)openGame(card.dataset.game)});$("#search").addEventListener("input",render);$("#addCoins").addEventListener("click",()=>{balance+=1000;save();toast("1,000 demo coins added.")});$("#menuBtn").addEventListener("click",()=>{$("#sidebar").classList.add("open");$("#scrim").classList.add("show")});$("#sideClose").addEventListener("click",closeMenu);$("#scrim").addEventListener("click",closeMenu);$("#dialogClose").addEventListener("click",()=>$("#gameDialog").close());$("#exploreBtn").addEventListener("click",()=>{$("#gameSection").scrollIntoView({behavior:"smooth"});setView("casino")});$("#viewAll").addEventListener("click",()=>setView("casino"));render();
+$("#balance").textContent=balance.toLocaleString("en-US");syncSoundButtons();document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));render()}));$("#gameGrid").addEventListener("click",e=>{const fav=e.target.closest("[data-fav]");if(fav){e.stopPropagation();const id=fav.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();render();return}const card=e.target.closest("[data-game]");if(card)openGame(card.dataset.game)});$("#search").addEventListener("input",render);$("#addCoins")?.addEventListener("click",()=>{balance+=1000;save();toast("1,000 demo coins added.")});
+document.querySelector("#rewardsPanel")?.addEventListener("click",e=>{const b=e.target.closest("[data-claim]");if(b)claimReward(b.dataset.claim)});
+setInterval(()=>{if(view==="rewards"){updateRewardTimers();renderRewards()}},60000);$("#menuBtn").addEventListener("click",()=>{$("#sidebar").classList.add("open");$("#scrim").classList.add("show")});$("#sideClose").addEventListener("click",closeMenu);$("#scrim").addEventListener("click",closeMenu);$("#dialogClose").addEventListener("click",()=>$("#gameDialog").close());$("#exploreBtn").addEventListener("click",()=>{$("#gameSection").scrollIntoView({behavior:"smooth"});setView("casino")});$("#viewAll").addEventListener("click",()=>setView("casino"));render();
