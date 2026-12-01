@@ -36,3 +36,25 @@
 
 /* Prevent accidental double-tap zoom during rapid play; keep pinch zoom available */
 html, body, button, a, input, [role="button"] { touch-action: manipulation; }
+
+
+/* Crash and Plinko mechanics */
+.crash-game,.plinko-game{width:min(560px,100%);display:flex;flex-direction:column;gap:14px}
+.crash-readout{display:flex;align-items:center;justify-content:space-between;color:#a9c5b1;font-size:10px;letter-spacing:1.5px;font-weight:800}
+.crash-readout strong{font:700 clamp(30px,7vw,48px) 'Space Grotesk';color:#70efb1;text-shadow:0 0 24px #31d78a66}
+.crash-chart{width:100%;height:auto;border:1px solid #34533d;border-radius:12px;background:linear-gradient(180deg,#10251a,#0b1710)}
+.chart-grid{fill:none;stroke:#34513b;stroke-width:1;stroke-dasharray:4 7;opacity:.6}
+.crash-line{fill:none;stroke:#5aefaa;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px #39d88c99)}
+.crash-area{fill:#36e6a022}
+.crash-point{fill:#fff0a7;stroke:#50e7a0;stroke-width:3;filter:drop-shadow(0 0 7px #5cf3a8)}
+.crash-actions{display:flex;justify-content:center;gap:10px}
+.crash-actions .game-action{min-width:145px}
+.cashout-btn{background:linear-gradient(110deg,#6cf0b0,#209a67);border-color:#9dffce;color:#062316}
+.crash-note{color:#8fa997;font-size:10px;line-height:1.5;text-align:center}
+.plinko-risk{display:flex;justify-content:center;align-items:center;gap:7px}
+.plinko-risk span{font-size:9px;color:#8fa997;font-weight:800;letter-spacing:1.5px;margin-right:5px}
+.risk-choice{border:1px solid #47604a;background:#14251a;color:#a9c2ae;border-radius:7px;padding:8px 14px;font-size:10px;font-weight:800}
+.risk-choice.selected{background:linear-gradient(110deg,#e7c979,#a77b32);border-color:#ffe6a1;color:#211b0c}
+.plinko-board{width:min(360px,100%);height:auto;align-self:center;border:1px solid #38543c;border-radius:13px;background:#0c1a11;box-shadow:inset 0 0 30px #0006}
+#plinkoBall{filter:drop-shadow(0 0 7px #ffd978);transition:cx .16s ease,cy .16s ease}
+@media(max-width:600px){.crash-actions{flex-direction:column}.crash-actions .game-action{width:100%}.risk-choice{padding:8px 11px}}
