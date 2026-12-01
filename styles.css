@@ -33,3 +33,6 @@
 @keyframes featurePop{0%{transform:scale(.7) rotate(-12deg)}70%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes floatSymbol{50%{transform:translateY(-9px)}}
 @media(max-width:600px){.game-screen-head{height:60px;padding:0 12px}.game-screen-brand{font-size:13px}.back-game{padding:9px 10px;font-size:11px}.game-wallet{padding:9px;font-size:10px}.game-stage{padding:28px 0}.game-play-area{min-height:225px;padding:23px 12px;margin:22px 0 15px}.slot-machine{padding:14px 12px}.cards-table{gap:20px}.playing-card{width:78px;height:112px}.round-result strong{font-size:22px}}
+
+/* Prevent accidental double-tap zoom during rapid play; keep pinch zoom available */
+html, body, button, a, input, [role="button"] { touch-action: manipulation; }
