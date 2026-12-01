@@ -95,3 +95,8 @@ html, body, button, a, input, [role="button"] { touch-action: manipulation; }
 @keyframes cardFlip{0%{transform:rotateY(0) scale(1)}48%{transform:rotateY(90deg) scale(1.05)}100%{transform:rotateY(0) scale(1)}}
 @keyframes cardSlideFromShoe{0%{opacity:0;transform:translateY(var(--slide-y, -120px)) translateX(26px) rotate(9deg) scale(.82);filter:brightness(1.5)}70%{opacity:1;transform:translateY(-4px) translateX(-2px) rotate(-1deg) scale(1.02);filter:brightness(1.08)}100%{opacity:1;transform:translateY(0) translateX(0) rotate(0) scale(1);filter:brightness(1)}}
 @keyframes dealCard{0%{opacity:0;transform:translate(28px,-32px) rotate(13deg) scale(.78);filter:brightness(1.7)}65%{opacity:1;transform:translate(-2px,2px) rotate(-2deg) scale(1.04);filter:brightness(1.1)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1);filter:brightness(1)}}
+
+/* Reliable Blackjack deal animation (explicit per-hand keyframes for mobile Safari) */
+.card-row .playing-card.card-slide-in{animation-fill-mode:both!important;will-change:transform,opacity;}
+@keyframes cardSlidePlayer{0%{opacity:0;transform:translate3d(32px,-165px,0) rotate(12deg) scale(.78)}65%{opacity:1;transform:translate3d(-3px,-5px,0) rotate(-2deg) scale(1.04)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
+@keyframes cardSlideDealer{0%{opacity:0;transform:translate3d(32px,165px,0) rotate(12deg) scale(.78)}65%{opacity:1;transform:translate3d(-3px,5px,0) rotate(-2deg) scale(1.04)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
