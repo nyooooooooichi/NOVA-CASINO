@@ -336,3 +336,34 @@ body{background:radial-gradient(ellipse at 72% -18%,#24143f 0,transparent 34%),#
 .reward-balance strong,.reward-amount{color:#ddd6fe}
 .reward-card{background:linear-gradient(145deg,#191820,#111116);border-color:#302d39}
 .reward-card button{border-color:#a78bfa}
+
+/* Distinct Originals game interfaces */
+.mines-game,.limbo-game,.keno-game,.hilo-game,.coinflip-game,.wheel-game{width:min(560px,100%);margin:0 auto;text-align:center}
+.mines-toolbar,.keno-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;color:#c4b5fd;font-size:11px;font-weight:800;letter-spacing:1px}
+.mines-toolbar select,.limbo-target input{margin-left:8px;padding:8px 12px;border:1px solid #49336e;border-radius:7px;background:#15151b;color:#f5f5f7}
+.mines-toolbar strong{font:800 20px 'Space Grotesk';color:#ddd6fe}
+.mines-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:10px;border:1px solid #302d39;border-radius:12px;background:#101016}
+.mine-tile{aspect-ratio:1;border:1px solid #423653;border-radius:8px;background:linear-gradient(145deg,#282033,#19151f);color:#c4b5fd;font-size:20px;font-weight:900;cursor:pointer;transition:.15s}
+.mine-tile:not(:disabled):hover{border-color:#a78bfa;transform:translateY(-2px)}
+.mine-tile.safe{background:#20352c;border-color:#3b8b65;color:#8df0b4}
+.mine-tile.is-mine{background:#4a202b;border-color:#e87991;color:#ffc1ce}
+.mines-actions{display:flex;gap:9px;margin-top:12px}.mines-actions>*{flex:1}
+.limbo-target{display:block;color:#bdb2d9;font-size:10px;font-weight:900;letter-spacing:1.4px}
+.limbo-target input{width:105px;font:700 15px 'Space Grotesk';text-align:center}
+.limbo-result{display:grid;place-content:center;min-height:150px;margin:18px 0;border:1px solid #49336e;border-radius:13px;background:radial-gradient(circle,#49336e55,#15121f 68%);color:#ddd6fe;font:800 clamp(44px,10vw,70px) 'Space Grotesk'}
+.limbo-result small{font:800 9px 'DM Sans';letter-spacing:2px;color:#a78bfa}
+.limbo-pop{animation:limboPop .45s ease}@keyframes limboPop{50%{transform:scale(1.08);filter:brightness(1.5)}}
+.keno-head{margin-bottom:10px}.keno-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.keno-number{aspect-ratio:1;border:1px solid #303d49;border-radius:7px;background:#17232c;color:#c9eafa;font:700 12px 'Space Grotesk';cursor:pointer}
+.keno-number.selected{background:#6d28d9;border-color:#a78bfa;color:white}.keno-number.drawn{box-shadow:inset 0 0 0 2px #67d9b0}
+.keno-draw{min-height:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;margin:12px 0;color:#929aa6;font-size:9px}
+.keno-draw b{padding:5px 7px;border-radius:5px;background:#24212e;color:#ddd6fe}.keno-draw b.hit{background:#24553f;color:#a4f5c8}
+.hilo-streak{margin-bottom:12px;color:#c4b5fd;font-size:10px;font-weight:900;letter-spacing:1.5px}
+.hilo-card{display:grid;place-items:center;width:124px;height:166px;margin:0 auto 16px;border:1px solid #80653b;border-radius:12px;background:linear-gradient(145deg,#f8f3e8,#cbbd9d);color:#252018;font:800 48px 'Space Grotesk';box-shadow:0 12px 35px #0006}
+.hilo-game .pick-row{margin-bottom:10px}
+.coinflip-coin{display:grid;place-items:center;width:150px;height:150px;margin:18px auto 24px;border:8px double #f1d18c;border-radius:50%;background:radial-gradient(circle at 35% 28%,#f8e2a5,#9b7132 72%);color:#35240f;font:900 54px 'Space Grotesk';box-shadow:0 12px 35px #0007,inset 0 0 0 4px #694c24}
+.coinflip-spin{animation:coinFlip .85s cubic-bezier(.2,.7,.25,1)}@keyframes coinFlip{0%{transform:rotateY(0) scale(1)}50%{transform:rotateY(900deg) scale(1.12)}100%{transform:rotateY(1800deg) scale(1)}}
+.wheel-game{position:relative;padding-top:18px}.wheel-pointer{position:relative;z-index:2;margin:0 auto -13px;color:#c4b5fd;font-size:26px;text-shadow:0 3px 10px #000}
+.wheel-disc{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:min(300px,80vw);aspect-ratio:1;margin:0 auto 18px;padding:9px;border:8px solid #44315f;border-radius:50%;background:conic-gradient(#4b2d70 0 45deg,#252039 45deg 90deg,#4b2d70 90deg 135deg,#252039 135deg 180deg,#4b2d70 180deg 225deg,#252039 225deg 270deg,#4b2d70 270deg 315deg,#252039 315deg);box-shadow:0 12px 35px #0007,inset 0 0 0 2px #a78bfa;transition:transform 1.9s cubic-bezier(.12,.72,.12,1)}
+.wheel-disc span{display:grid;place-items:center;border:1px solid #ffffff26;border-radius:50%;background:#16121eaa;color:#eee6ff;font:800 13px 'Space Grotesk'}
+@media(max-width:440px){.mines-grid{gap:5px;padding:7px}.mine-tile{font-size:16px}.keno-grid{gap:4px}.keno-number{font-size:10px}.hilo-card{width:108px;height:145px}}
