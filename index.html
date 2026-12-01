@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111016"><meta name="description" content="NOVA CASINO — Virtual games, endless play.">
+  <title>NOVA CASINO</title><link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="NOVA CASINO home"><span class="brand-mark">N</span><span>NOVA<span class="brand-light">CASINO</span></span></a>
+      <button class="side-close" id="sideClose" aria-label="Close menu">×</button>
+      <div class="side-label">MENU</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="home"><span>⌂</span> Home</button>
+        <button class="nav-item" data-view="casino"><span>▦</span> Casino</button>
+        <button class="nav-item" data-view="originals"><span>✦</span> Originals</button>
+        <button class="nav-item" data-view="favorites"><span>♡</span> Favorites</button>
+        <button class="nav-item" data-view="recent"><span>◷</span> Recent games</button>
+      </nav>
+      <div class="side-label second-label">YOUR SPACE</div>
+      <div class="side-note"><span class="note-dot"></span><div><b>Guest account</b><small>Your progress is saved on this device.</small></div></div>
+      <div class="sidebar-bottom"><div class="responsible">PLAY FOR FUN<br><span>Virtual coins only · No cash value</span></div><div class="side-footer">NOVA CASINO <span>© 2026</span></div></div>
+    </aside>
+    <div class="mobile-scrim" id="scrim"></div>
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Casino <span>/</span> <b id="crumb">Home</b></div>
+        <label class="search"><span>⌕</span><input id="search" placeholder="Search games..." autocomplete="off"></label>
+        <div class="wallet"><span class="coin">N</span><strong id="balance">10,000</strong><button id="addCoins" title="Add demo coins">＋</button></div>
+        <button class="avatar" title="Guest profile">G</button>
+      </header>
+      <div class="content">
+        <section class="hero">
+          <div class="hero-glow"></div><div class="hero-copy"><div class="eyebrow"><span class="spark">✦</span> THE NOVA EXPERIENCE</div>
+            <h1>PLAY BEYOND<br><em>THE ORDINARY.</em></h1><p>Discover your next favorite game.<br>All the excitement, just for fun.</p>
+            <button class="primary-btn" id="exploreBtn">Explore games <span>↗</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="gem">✦</div><div class="hero-chip chip-a">N</div><div class="hero-chip chip-b">✧</div><div class="hero-chip chip-c">7</div></div>
+          <div class="hero-pagination"><i></i><i></i><i></i></div><div class="hero-tag">01 <span>/</span> 03</div>
+        </section>
+        <div class="quick-row"><button class="quick-card" data-view="originals"><span class="quick-icon purple">✦</span><span><b>NOVA Originals</b><small>Exclusive games</small></span><span class="arrow">↗</span></button><button class="quick-card" data-view="casino"><span class="quick-icon blue">♠</span><span><b>Casino</b><small>Explore all games</small></span><span class="arrow">↗</span></button><button class="quick-card" data-view="favorites"><span class="quick-icon pink">♡</span><span><b>Your favorites</b><small>Your saved games</small></span><span class="arrow">↗</span></button></div>
+        <section class="game-section" id="gameSection"><div class="section-head"><div><div class="eyebrow">PICK YOUR GAME</div><h2 id="sectionTitle">Trending games <span class="live-dot"></span></h2></div><button class="view-all" id="viewAll">View all <span>→</span></button></div>
+          <div class="category-row" id="categories"><button class="category active" data-category="All">All games</button><button class="category" data-category="Originals">Originals</button><button class="category" data-category="Slots">Slots</button><button class="category" data-category="Table">Table games</button></div>
+          <div class="game-grid" id="gameGrid"></div>
+        </section>
+        <footer class="main-footer"><span>© 2026 NOVA CASINO</span><span>Virtual entertainment only · Coins have no monetary value</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog class="game-dialog" id="gameDialog"><div class="dialog-top"><span class="dialog-brand">NOVA <b>GAME</b></span><button id="dialogClose" aria-label="Close">×</button></div><div id="gameBody"></div></dialog>
+</body></html>
