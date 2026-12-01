@@ -100,3 +100,140 @@ html, body, button, a, input, [role="button"] { touch-action: manipulation; }
 .card-row .playing-card.card-slide-in{animation-fill-mode:both!important;will-change:transform,opacity;}
 @keyframes cardSlidePlayer{0%{opacity:0;transform:translate3d(32px,-165px,0) rotate(12deg) scale(.78)}65%{opacity:1;transform:translate3d(-3px,-5px,0) rotate(-2deg) scale(1.04)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
 @keyframes cardSlideDealer{0%{opacity:0;transform:translate3d(32px,165px,0) rotate(12deg) scale(.78)}65%{opacity:1;transform:translate3d(-3px,5px,0) rotate(-2deg) scale(1.04)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
+
+
+/* NOVA visual refresh — Shuffle-inspired dark casino direction */
+:root{
+  --bg:#0d0f12;--panel:#171a20;--panel2:#20242c;--line:#2a3039;
+  --muted:#929aa6;--text:#f5f7fa;--gold:#b6f36a;--gold2:#7dbb36;
+  --green:#a6ed55;--sidebar:224px;
+}
+body{
+  background:radial-gradient(ellipse at 72% -18%,#26351b 0,transparent 34%),#0d0f12;
+  color:#f5f7fa;
+}
+.sidebar{
+  background:#111419;border-right:1px solid #252a32;box-shadow:12px 0 40px #0005;
+}
+.brand-mark{
+  border-radius:9px;background:linear-gradient(145deg,#c5ff83,#75bd36);
+  color:#14200c;box-shadow:0 4px 20px #9be84a30;
+}
+.brand-light{color:#aab2bc}
+.side-label{color:#747e8b}
+.nav-item{color:#a5adb8;border-radius:9px}
+.nav-item span{color:#7f8995}
+.nav-item:hover,.nav-item.active{
+  background:#202a1b;border-color:#3c512b;color:#f8fff0;
+}
+.nav-item.active{box-shadow:inset 3px 0 #a6ed55,0 5px 20px #0002}
+.nav-item.active span{color:#b6f36a}
+.side-note{background:#191e24;border-color:#303741;border-radius:9px}
+.note-dot,.live-dot{background:#a6ed55;box-shadow:0 0 12px #a6ed5566}
+.responsible{color:#b6f36a;border-color:#2b313a}
+.side-footer{color:#68727e}
+.topbar{
+  background:#111419ed;border-color:#252a32;
+}
+.breadcrumb{color:#8e98a5}
+.breadcrumb b{color:#f5f7fa}
+.search{background:#1a1e25;border-color:#303741;border-radius:9px}
+.search:focus-within{border-color:#9bdc55;box-shadow:0 0 0 3px #a6ed5518}
+.search input{color:#f5f7fa}
+.wallet{
+  background:#20291a;border-color:#536d38;border-radius:9px;box-shadow:inset 0 1px #ffffff0c;
+}
+.wallet strong{color:#d8ffad}
+.coin{background:linear-gradient(145deg,#d3ff9e,#82c842);color:#17220e;box-shadow:0 0 14px #a6ed5533}
+.wallet button{background:linear-gradient(145deg,#c5fa83,#7cbd3d);color:#17220e}
+.avatar{background:#20262d;border-color:#3a424d;color:#e1e7ee}
+.content{padding-top:25px}
+.hero{
+  height:290px;border:1px solid #465a32;border-radius:14px;
+  background:radial-gradient(ellipse at 80% 52%,#658d36 0%,#314b25 27%,#1b2919 56%,#151a18 100%);
+  box-shadow:0 18px 55px #0006,inset 0 1px #ffffff18;
+}
+.hero:before{
+  background:linear-gradient(105deg,#111713 0%,#151e16ee 38%,#18231966 72%,transparent);
+}
+.hero h1{letter-spacing:-1.9px}
+.hero h1 em{
+  background:linear-gradient(90deg,#e3ffbf,#a6ed55);
+  background-clip:text;color:transparent;
+}
+.eyebrow{color:#b6ed7a}
+.spark{color:#c9ff91}
+.primary-btn{
+  border:1px solid #c8ff91;background:linear-gradient(110deg,#c5fa83,#83c43d);
+  color:#17210e;border-radius:8px;box-shadow:0 7px 25px #a6ed5530,inset 0 1px #fff9;
+}
+.quick-card{
+  background:#171b21;border-color:#2d343e;border-radius:10px;box-shadow:0 8px 25px #0002;
+}
+.quick-card:hover{
+  border-color:#8fc94c;background:#1d251a;
+}
+.quick-icon{border-radius:9px}
+.quick-icon.purple{background:linear-gradient(145deg,#c6f58b,#719f3d);color:#17220e}
+.quick-icon.blue{background:linear-gradient(145deg,#9fe4c2,#398a68);color:#0b2117}
+.quick-icon.pink{background:linear-gradient(145deg,#d7b5f1,#8965b0);color:#1c1028}
+.quick-card small{color:#929daa}
+.quick-card .arrow,.view-all{color:#b6ed7a}
+.section-head h2{font-size:21px}
+.category{
+  background:#181c22;border-color:#303741;color:#aab2bd;border-radius:8px;
+}
+.category:hover{border-color:#8fca50;color:#fff}
+.category.active{
+  background:#a6ed55;border-color:#baf77a;color:#17210e;box-shadow:0 4px 15px #a6ed5525;
+}
+.game-grid{gap:14px}
+.game-card{
+  background:#171b21;border-color:#2c333d;border-radius:11px;
+  box-shadow:0 8px 22px #0003;
+}
+.game-card:hover{
+  border-color:#9bdc55;box-shadow:0 15px 32px #0006,0 0 22px #a6ed5510;
+}
+.game-art{height:145px}
+.game-art:before,.game-art:after{border-color:#ffffff20;box-shadow:0 0 35px #ffffff0c}
+.game-badge{
+  background:#11151bd9;border-color:#ffffff24;color:#caff9a;border-radius:5px;
+}
+.fav-btn{background:#11151bbd;border-color:#ffffff30}
+.game-info b{color:#f3f6f9}
+.game-info small{color:#8f99a6}
+.play-arrow{color:#b6ed7a}
+.empty-state{border-color:#3a434e;color:#9ba5b1}
+.main-footer{border-color:#2a3039;color:#77818d}
+.toast{background:#202a1b;border-color:#8fc94c;color:#efffdf}
+.game-dialog{
+  border-color:#465d35;border-radius:14px;
+  background:linear-gradient(145deg,#202720,#14181b);
+}
+.dialog-top{border-color:#343e34}
+.dialog-brand b{color:#b6ed7a}
+.dialog-top button{color:#d2d9e0}
+.game-panel p{color:#a4adb8}
+.game-panel .action-btn,.game-panel button.primary-btn{
+  border-color:#baf77a;background:linear-gradient(110deg,#c5fa83,#83c43d);color:#17210e;
+}
+@media(max-width:900px){
+  .topbar{gap:13px;padding:0 18px}
+  .content{padding-left:20px;padding-right:20px}
+}
+@media(max-width:600px){
+  .topbar{gap:9px;padding:0 12px}
+  .content{padding:16px 13px}
+  .hero{height:265px;border-radius:12px;padding:28px 22px}
+  .hero-art{left:38%;opacity:.8}
+  .quick-row{gap:8px}
+  .quick-card{padding:10px 8px;gap:7px}
+  .quick-icon{width:31px;height:31px;font-size:15px}
+  .quick-card b{font-size:9px}
+  .quick-card small{font-size:8px}
+  .game-grid{gap:9px}
+  .game-art{height:112px}
+  .game-info{padding:10px 9px}
+  .game-info b{font-size:10px}
+}
