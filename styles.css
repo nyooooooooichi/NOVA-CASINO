@@ -58,3 +58,22 @@ html, body, button, a, input, [role="button"] { touch-action: manipulation; }
 .plinko-board{width:min(360px,100%);height:auto;align-self:center;border:1px solid #38543c;border-radius:13px;background:#0c1a11;box-shadow:inset 0 0 30px #0006}
 #plinkoBall{filter:drop-shadow(0 0 7px #ffd978);transition:cx .16s ease,cy .16s ease}
 @media(max-width:600px){.crash-actions{flex-direction:column}.crash-actions .game-action{width:100%}.risk-choice{padding:8px 11px}}
+
+/* Blackjack table and cards */
+.blackjack-table{width:min(620px,100%);display:flex;flex-direction:column;align-items:center;gap:15px}
+.blackjack-hand{width:100%;min-height:112px;padding:14px 16px;border:1px solid #45634a;border-radius:13px;background:linear-gradient(135deg,#163522,#102319);box-shadow:inset 0 1px #ffffff12}
+.hand-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hand-heading small{color:#a8c1ad;font-size:10px;font-weight:800;letter-spacing:2px}
+.hand-heading b{font:700 17px 'Space Grotesk';color:#f5d582}
+.card-row{min-height:88px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.card-row .playing-card{width:58px;height:82px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:7px;background:linear-gradient(145deg,#fffefa,#e5e1d4);border:1px solid #c9b77e;border-radius:7px;color:#18221a;font:700 19px 'Space Grotesk';box-shadow:0 5px 12px #0006;animation:dealCard .22s ease-out}
+.card-row .playing-card span:last-child{align-self:flex-end;font-size:23px;line-height:1}
+.card-row .playing-card.red-card{color:#c33a3a}
+.card-row .playing-card.card-back{display:grid;place-items:center;align-items:center;background:repeating-linear-gradient(45deg,#244b36,#244b36 5px,#193b2b 5px,#193b2b 10px);border:2px solid #d2b86c;color:#f4d67e;font-size:26px}
+.blackjack-divider{font:700 10px 'Space Grotesk';letter-spacing:3px;color:#b99a53}
+.blackjack-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.blackjack-controls .game-action{min-width:112px;margin-top:5px}
+.blackjack-controls .secondary-action{background:linear-gradient(145deg,#294b35,#173020);border:1px solid #63866a;color:#effff1;box-shadow:inset 0 1px #ffffff12}
+.blackjack-controls .secondary-action:disabled{opacity:.35}
+@keyframes dealCard{from{opacity:0;transform:translateY(-12px) rotate(-4deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+@media(max-width:600px){.blackjack-hand{padding:11px 9px}.card-row{gap:5px}.card-row .playing-card{width:49px;height:72px;padding:5px;font-size:16px}.card-row .playing-card span:last-child{font-size:19px}.blackjack-controls{width:100%}.blackjack-controls .game-action{flex:1;min-width:0;padding:13px 10px}}
