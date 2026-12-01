@@ -95,8 +95,12 @@ function recordRewardWager(amount,game){
  if(rewardState.entries.length>5000)rewardState.entries=rewardState.entries.slice(-5000);
  saveRewards();
 }
+function firstFridayUTC(year,month){
+ const firstDay=new Date(Date.UTC(year,month,1)).getUTCDay();
+ return Date.UTC(year,month,1+((5-firstDay+7)%7));
+}
 function periodInfo(type,now=Date.now()){
- const d=new Date(now),utc=new Date(now);
+ const utc=new Date(now);
  if(type==="daily"){const start=Date.UTC(utc.getUTCFullYear(),utc.getUTCMonth(),utc.getUTCDate());return {id:"d"+start,start,end:start+86400000}}
  if(type==="weekly"){
   const day=utc.getUTCDay(),daysSinceThursday=(day-4+7)%7;
@@ -104,8 +108,9 @@ function periodInfo(type,now=Date.now()){
   if(now<start)start-=7*86400000;
   return {id:"w"+start,start,end:start+7*86400000};
  }
- const start=Date.UTC(utc.getUTCFullYear(),utc.getUTCMonth(),1);
- const end=Date.UTC(utc.getUTCFullYear(),utc.getUTCMonth()+1,1);
+ const year=utc.getUTCFullYear(),month=utc.getUTCMonth(),thisMonthStart=firstFridayUTC(year,month);
+ const start=now>=thisMonthStart?thisMonthStart:firstFridayUTC(year,month-1);
+ const end=now>=thisMonthStart?firstFridayUTC(year,month+1):thisMonthStart;
  return {id:"m"+start,start,end};
 }
 function previousPeriodInfo(type){const current=periodInfo(type),duration=current.end-current.start;return {id:current.id+"-previous",start:current.start-duration,end:current.start}}
@@ -117,7 +122,7 @@ function nextRewardTime(type){
  const now=Date.now();
  if(type==="daily"){const d=new Date(now);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1)}
  if(type==="weekly"){const p=periodInfo("weekly",now);return p.end}
- const d=new Date(now);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1);
+ return periodInfo("monthly",now).end;
 }
 function claimReward(type){
  if(type==="instant"){
