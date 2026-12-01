@@ -96,8 +96,9 @@ function periodInfo(type,now=Date.now()){
  const end=Date.UTC(utc.getUTCFullYear(),utc.getUTCMonth()+1,1);
  return {id:"m"+start,start,end};
 }
+function previousPeriodInfo(type){const current=periodInfo(type),duration=current.end-current.start;return {id:current.id+"-previous",start:current.start-duration,end:current.start}}
 function rewardAmount(type){
- const p=periodInfo(type),rate=rewardRates[rewardTierIndex()][type];
+ const p=previousPeriodInfo(type),rate=rewardRates[rewardTierIndex()][type];
  return Math.floor(rewardState.entries.filter(x=>x.at>=p.start&&x.at<p.end).reduce((n,x)=>n+x.rake,0)*rate);
 }
 function nextRewardTime(type){
@@ -112,7 +113,7 @@ function claimReward(type){
   if(amount<1){toast("報酬がまだ貯まっていません。");return}
   rewardState.instant-=amount;balance+=amount;
  }else{
-  const p=periodInfo(type);
+  const p=previousPeriodInfo(type);
   if(type==="monthly"&&rewardTierIndex()<1){toast("マンスリーボーナスはシルバーから解放されます。");return}
   if(rewardState.claimed[type]===p.id){toast("この期間の報酬は受取済みです。");return}
   const amount=rewardAmount(type);
@@ -130,7 +131,7 @@ function renderRewards(){
   ["monthly","MONTHLY BONUS","マンスリーボーナス","月次期間中のプレイ実績","毎月"]
  ];
  panel.innerHTML='<div class="rewards-heading"><span>YOUR REWARDS</span><h2>あなたの報酬</h2><p>ゲームプレイに応じて報酬が蓄積されます。</p></div><div class="reward-balance"><small>利用可能な即時報酬</small><strong>'+Math.floor(rewardState.instant).toLocaleString("ja-JP")+'</strong><span>VIRTUAL COINS</span></div><div class="reward-grid">'+cards.map(([type,kicker,name,desc,cycle])=>{
-  const p=type==="instant"?null:periodInfo(type),claimed=type!=="instant"&&rewardState.claimed[type]===p.id,amount=type==="instant"?Math.floor(rewardState.instant):rewardAmount(type),locked=type==="monthly"&&rewardTierIndex()<1,disabled=claimed||locked||amount<1;
+  const p=type==="instant"?null:previousPeriodInfo(type),claimed=type!=="instant"&&rewardState.claimed[type]===p.id,amount=type==="instant"?Math.floor(rewardState.instant):rewardAmount(type),locked=type==="monthly"&&rewardTierIndex()<1,disabled=claimed||locked||amount<1;
   return '<article class="reward-card"><div class="reward-card-top"><span>'+kicker+'</span><small>'+cycle+'</small></div><h3>'+name+'</h3><p>'+desc+'</p><strong class="reward-amount">'+amount.toLocaleString("ja-JP")+' <small>COINS</small></strong><button data-claim="'+type+'" '+(disabled?'disabled':'')+'>'+(locked?"シルバーで解除":claimed?"受取済み":"すぐに受け取る")+'</button>'+(type==="instant"?"":'<small class="reward-timer" data-timer="'+type+'">次回更新まで計算中…</small>')+'</article>'
  }).join("")+'</div><p class="reward-disclaimer">NOVAの報酬は仮想コインのみです。現金価値・換金性はありません。報酬計算はNOVA独自のデモ仕様であり、Shuffleの非公開計算式を再現したものではありません。</p>';
 }
